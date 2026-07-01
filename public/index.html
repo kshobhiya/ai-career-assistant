@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>AI Career Assistant</title>
+		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/all.min.css">
+	</head>
+	<body>
+		<div class="wrapper">
+			<aside class="sidebar">
+				<div class="logo">
+					<div class="logo-icon">🤖</div>
+					<div class="logo-text">
+						<h2>AI Career</h2>
+						<span>Assistant</span>
+					</div>
+				</div>
+				<ul class="menu">
+					<li class="menu-item active" onclick="showSection('chatSection',this)">
+						<i class="fa-solid fa-comments"></i>
+						<span>AI Chat</span>
+					</li>
+					<li class="menu-item" onclick="showSection('resumeSection',this)">
+						<i class="fa-solid fa-file-arrow-up"></i>
+						<span>Resume Upload</span>
+					</li>
+					<li class="menu-item" onclick="showSection('analysisSection',this)">
+						<i class="fa-solid fa-chart-column"></i>
+						<span>Resume Analysis</span>
+					</li>
+					<li class="menu-item" onclick="showSection('jobSection',this)">
+						<i class="fa-solid fa-bullseye"></i>
+						<span>Job Match</span>
+					</li>
+					<li class="menu-item" onclick="showSection('interviewSection',this)">
+						<i class="fa-solid fa-user-tie"></i>
+						<span>Mock Interview</span>
+					</li>
+					<li class="menu-item" onclick="showSection('documentSection',this)">
+						<i class="fa-solid fa-book-open"></i>
+						<span>Chat with PDF</span>
+					</li>
+				</ul>
+				<div class="sidebar-footer">
+					<div class="footer-card">
+						<i class="fa-solid fa-circle-check"></i>
+						<div>
+							<strong>AI Ready</strong>
+							<p>Node.js + RAG</p>
+						</div>
+					</div>
+				</div>
+			</aside>
+			<main class="main">
+				<header class="topbar">
+					<div>
+						<h1>AI Career Assistant</h1>
+						<p>Resume Analysis • AI Chat • RAG Document Assistant</p>
+					</div>
+					<div class="topbar-right">
+						<div class="status">
+							<span class="status-dot"></span>AI Online
+						</div>
+						<button class="profile-btn">
+							<i class="fa-solid fa-user"></i>Shobhiya
+						</button>
+					</div>
+				</header>
+				<div class="content">
+					<section id="chatSection" class="page">
+						<div class="page-card">
+							<div class="page-header">
+								<div>
+									<h2>💬 AI Chat</h2>
+									<p>Ask anything about programming, AI, careers or technology.</p>
+								</div>
+								<button class="secondary-btn" onclick="clearChat()">
+									<i class="fa-solid fa-plus"></i>New Chat
+								</button>
+							</div>
+							<div id="chatBox" class="chat-box"></div>
+							<div class="chat-input-area">
+								<textarea id="prompt" placeholder="Ask anything..."></textarea>
+								<button class="primary-btn" onclick="sendMessage()">
+									<i class="fa-solid fa-paper-plane"></i>
+									Send
+								</button>
+							</div>
+						</div>
+					</section>
+					<section id="resumeSection" class="page hide">
+						<div class="page-card">
+							<div class="page-header">
+								<div>
+									<h2>📄 Resume Upload</h2>
+									<p>
+										Upload your resume to use Resume Analysis,
+										Job Match and Interview features.
+									</p>
+								</div>
+							</div>
+							<div class="upload-card">
+								<div class="upload-icon">
+									<i class="fa-solid fa-cloud-arrow-up"></i>
+								</div>
+								<h3>Upload Resume</h3>
+								<p> PDF and DOCX supported</p>
+								<input type="file" id="file">
+								<button class="primary-btn"onclick="uploadFile()">Upload Resume</button>
+							</div>
+						</div>
+					</section>
+					<section id="analysisSection" class="page hide">
+						<div class="page-card">
+							<div class="page-header">
+								<div>
+									<h2>📊 Resume Analysis</h2>
+									<p>Analyze your resume with AI.</p>
+								</div>
+								<button class="primary-btn" onclick="analyzeResume()">
+									Analyze Resume
+								</button>
+							</div>
+							<div id="analysisResult" class="result-card"></div>
+						</div>
+					</section>
+					<section id="jobSection" class="page hide">
+						<div class="page-card">
+							<div class="page-header">
+								<div>
+									<h2>🎯 Resume vs Job Description</h2>
+									<p>Compare your resume against any job description.</p>
+								</div>
+							</div>
+							<textarea id="jobDescription" rows="12" placeholder="Paste the Job Description here..."></textarea>
+							<button class="primary-btn" onclick="compareResume()">
+								Compare Resume
+							</button>
+							<div id="comparisonResult" class="result-card"></div>
+						</div>
+					</section>
+					<section id="interviewSection" class="page hide">
+						<div class="page-card">
+							<div class="page-header">
+								<div>
+									<h2>👨‍💼 AI Mock Interview</h2>
+									<p>Generate interview questions based on your resume.</p>
+								</div>
+								<button class="primary-btn" onclick="generateInterviewQuestions()">
+									Start Interview
+								</button>
+							</div>
+							<div id="interviewQuestions" class="result-card">
+							</div>
+						</div>
+					</section>
+					<section id="documentSection" class="page hide">
+						<div class="pdf-workspace">
+							<aside class="documents-panel">
+								<div class="panel-header">
+									<div>
+										<h3>📚 Documents</h3>
+										<small>Uploaded PDFs</small>
+									</div>
+									<button class="icon-btn" onclick="document.getElementById('pdfFile').click()">
+										<i class="fa-solid fa-plus"></i>
+									</button>
+								</div>
+								<div id="documentList" class="document-list">
+								</div>
+							</aside>
+							<div class="workspace">
+								<div class="workspace-header">
+									<div>
+										<h2>📄 AI Document Assistant</h2>
+										<p>Upload a document and ask questions using AI.</p>
+									</div>
+									<div class="workspace-actions">
+										<input type="file" id="pdfFile" hidden="">
+										<button class="primary-btn" onclick="uploadPdfDocument()">
+											<i class="fa-solid fa-cloud-arrow-up"></i>
+											Upload PDF
+										</button>
+									</div>
+								</div>
+								<div class="workspace-body">
+									<aside class="history-panel">
+										<div class="history-header">
+											<h4>💬 Chat History</h4>
+											<button class="secondary-btn" onclick="newDocumentChat()">
+												<i class="fa-solid fa-plus"></i>
+												New Chat
+											</button>
+										</div>
+										<div id="chatHistoryList" class="history-list"></div>
+									</aside>
+									<div class="chat-panel">
+										<div class="chat-card">
+											<div class="selected-document">
+												<div class="document-status">
+													<i class="fa-solid fa-file-pdf"></i>
+													<div>
+														<strong>Selected Document</strong>
+														<div id="uploadedFileName" class="file-info">
+															No document selected
+														</div>
+													</div>
+												</div>
+											</div>
+											<div id="pdfChatBox" class="chat-box">
+												<div class="welcome-screen">
+													<div class="welcome-icon">🤖</div>
+													<h2>AI Document Assistant</h2>
+													<p>
+														Upload a PDF from the Document Library and start asking
+														questions about its content.
+													</p>
+													<div class="welcome-tips">
+														<div class="tip-card">
+															📄 Upload PDF
+														</div>
+														<div class="tip-card">
+															💬 Ask Questions
+														</div>
+														<div class="tip-card">
+															⚡ Get AI Answers
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="chat-footer">
+												<textarea id="documentQuestion" placeholder="Ask anything about your PDF..."></textarea>
+												<button class="primary-btn send-btn" onclick="askDocumentChunk()">
+													<i class="fa-solid fa-paper-plane"></i>Ask AI</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+					</section>
+				</div>
+			</main>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>
